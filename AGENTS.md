@@ -8,7 +8,7 @@ OVOS TTS plugin wrapping [Coqui TTS](https://coqui-tts.readthedocs.io). Ships fo
 pip install .
 ```
 
-Runtime deps: `coqui-tts`, `langcodes`, `ovos-plugin-manager>=2.1.0,<2.2.0`. Coqui pulls in heavy ML stack (torch). GPU is opt-in via the `"gpu": true` config flag (`tts.to("cuda")`).
+Runtime deps: `coqui-tts`, `langcodes`, `ovos-plugin-manager>=2.1.0`. Coqui pulls in heavy ML stack (torch). GPU is opt-in via the `"gpu": true` config flag (`tts.to("cuda")`).
 
 ## Test
 
