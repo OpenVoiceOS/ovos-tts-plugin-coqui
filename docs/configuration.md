@@ -191,7 +191,9 @@ The model ID has the pattern `tts_models/<code>/fairseq/vits`. Set `lang` to the
 grep -n -A83 'SUPPORTED_LANGS = \[$' ovos_tts_plugin_coqui/__init__.py
 ```
 
-The MMS models have the CC BY-NC 4.0 license, which does not permit commercial use. [ovos-stt-plugin-mms](https://github.com/OpenVoiceOS/ovos-stt-plugin-mms) is the speech-to-text plugin for MMS models.
+Some of these models romanize the text with `uroman`, which the plugin does not install. Without it, synthesis with such a model raises `ImportError`. To use such a model, run `uv pip install uroman`.
+
+The MMS models have the CC BY-NC 4.0 license, which does not permit commercial use.
 
 ---
 [Home](index.md) · [Next →](models.md)

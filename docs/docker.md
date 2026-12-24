@@ -23,11 +23,16 @@ USER 1000
 
 If you ran the published image with a `coqui-cache` volume, remove the containers that use it. Then run `docker volume rm coqui-cache`.
 
-Build the image from `Dockerfile.espeak`, run it and send a request:
+Build the image from `Dockerfile.espeak` and run it:
 
 ```bash
 docker build -f Dockerfile.espeak -t coqui-tts-espeak .
 docker run -p 9666:9666 -v coqui-cache:/home/ovos/.cache coqui-tts-espeak
+```
+
+The server accepts requests after the model loads. Then send a request from a second terminal:
+
+```bash
 curl "http://localhost:9666/synthesize/hello%20world?voice=p232" --output hello.wav
 ```
 
