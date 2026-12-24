@@ -55,9 +55,11 @@ The languages with an OpenVoiceOS language leader are first. The other languages
 | `uk` | `uk` | `tts_models/uk/mai/vits` |
 | `zh` | `zh` | `tts_models/multilingual/multi-dataset/xtts_v2` |
 
-XTTS-v2 is the model for `ar`, `hi`, `ko`, `ru` and `zh`. Its license does not permit commercial use. For these languages, set `voice` as [Speaker selection](configuration.md#speaker-selection) tells you.
+XTTS-v2 is the model for `ar`, `hi`, `ko`, `ru` and `zh`. Its license does not permit commercial use. Synthesis fails for `zh`, because XTTS-v2 names Chinese `zh-cn` and the engine sends `zh`. For the other four languages, set `voice` as [Speaker selection](configuration.md#speaker-selection) tells you. Also accept the license, as [XTTS engine](configuration.md#xtts-engine) tells you.
 
-For `kab`, you can name the model `tts_models/kab/fairseq/vits`. See [FairSeq engine](configuration.md#fairseq-engine).
+The `en` model also has more than one speaker, so set `voice` for it. The Coqui model registry says that the data of the `ca` model has 257 speakers, so set `voice` for `ca` too.
+
+For `kab`, you can name the model `tts_models/kab/fairseq/vits`. Its license does not permit commercial use. See [FairSeq engine](configuration.md#fairseq-engine).
 
 ## Table keys that lang does not select
 
@@ -76,6 +78,8 @@ The table also holds these keys. OVOS rewrites the language tag before the looku
 ## XTTS engine languages
 
 The `ovos-tts-plugin-coqui-xtts` engine accepts these tags: `pt`, `es`, `fr`, `it`, `de`, `nl`, `hi`, `ar`, `cs`, `en`, `hu`, `ja`, `ko`, `pl`, `ru`, `tr`, `zh`.
+
+Synthesis fails for `zh`: XTTS-v2 names Chinese `zh-cn`, and the engine sends `zh`.
 
 It does not accept `da`, `kab`, `bn` or `mwr`. It does not accept a tag with a region.
 

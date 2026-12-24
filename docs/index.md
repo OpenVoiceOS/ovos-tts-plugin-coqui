@@ -15,5 +15,5 @@ For the install command and a first example, see the [README](../README.md).
 | --- | --- |
 | [Configuration](configuration.md) | The keys of each engine, how it selects a model and a speaker, and its limits. |
 | [Models](models.md) | The model that each language tag selects, and the tags that select none. |
-| [Model licenses](model-licenses.md) | The author and the license of each Coqui model. |
+| [Model licenses](model-licenses.md) | The author and the license of Coqui models that the plugin can load. |
 | [Docker](docker.md) | How to run the plugin as an HTTP server in a container. |

@@ -7,17 +7,21 @@ verify: python3 docs/check_examples.py
 see: models.md
 -->
 
-This page credits the authors of the Coqui models and gives the license of each model. The plugin holds only the model IDs. The authors and licenses come from the Coqui TTS model registry. Read the license on the page of the model before you use it.
+This page credits the authors of Coqui models that the plugin can load, and gives the license of each model in the table. The plugin holds only the model IDs. The authors and licenses come from the Coqui TTS model registry. Read the license on the page of the model before you use it.
 
 These licenses do not permit commercial use:
 
 - the Coqui Public Model License (CPML), which the XTTS models have
-- CC BY-NC-ND 4.0, which `tts_models/en/vctk/fast_pitch` has
+- CC BY-NC-ND 4.0, which `tts_models/en/vctk/fast_pitch` and `tts_models/multilingual/multi-dataset/your_tts` have
+- CC BY-NC 4.0, which the FairSeq models (`tts_models/<code>/fairseq/vits`) have
+
+The plugin table also holds `tts_models/en/sam/tacotron-DDC`, `tts_models/nl/mai/tacotron2-DDC` and `tts_models/de/thorsten/vits--neon`. The registry of `coqui-tts` 0.29.0 does not have these IDs, so do not set `model` to one of them.
 
 | Model ID | Author | License |
 | --- | --- | --- |
 | `tts_models/multilingual/multi-dataset/xtts_v2` | not stated | CPML |
 | `tts_models/multilingual/multi-dataset/xtts_v1.1` | not stated | CPML |
+| `tts_models/multilingual/multi-dataset/your_tts` | not stated | CC BY-NC-ND 4.0 |
 | `tts_models/en/ljspeech/overflow` | Eren Gölge (erogol) | Apache 2.0 |
 | `tts_models/en/ljspeech/neural_hmm` | Shivam Metha (shivammehta25) | Apache 2.0 |
 | `tts_models/en/ljspeech/fast_pitch` | Eren Gölge (erogol) | Apache 2.0 |
@@ -27,11 +31,11 @@ These licenses do not permit commercial use:
 | `tts_models/en/ljspeech/tacotron2-DDC` | Eren Gölge (erogol) | Apache 2.0 |
 | `tts_models/en/ljspeech/tacotron2-DDC_ph` | Eren Gölge (erogol) | Apache 2.0 |
 | `tts_models/en/ljspeech/tacotron2-DCA` | Eren Gölge (erogol) | MPL |
-| `tts_models/en/sam/tacotron-DDC` | Eren Gölge (erogol) | Apache 2.0 |
+| `tts_models/en/sam/tacotron2-DCA` | Eren Gölge (erogol) | Apache 2.0 |
 | `tts_models/es/mai/tacotron2-DDC` | Eren Gölge (erogol) | MPL |
 | `tts_models/fr/mai/tacotron2-DDC` | Eren Gölge (erogol) | MPL |
 | `tts_models/zh-CN/baker/tacotron2-DDC-GST` | kirianguiller | Apache 2.0 |
-| `tts_models/nl/mai/tacotron2-DDC` | r-dh | Apache 2.0 |
+| `tts_models/nl/rdh/tacotron2-DDC` | r-dh | Apache 2.0 |
 | `tts_models/de/thorsten/tacotron2-DCA` | thorstenMueller | Apache 2.0 |
 | `tts_models/de/thorsten/tacotron2-DDC` | thorstenMueller | Apache 2.0 |
 | `tts_models/ja/kokoro/tacotron2-DDC` | kaiidams | Apache 2.0 |

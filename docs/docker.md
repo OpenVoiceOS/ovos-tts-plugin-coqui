@@ -11,8 +11,20 @@ The container image runs the plugin in [ovos-tts-server](https://github.com/Open
 
 ## Run the image
 
+The image does not hold `espeak-ng`. A model that uses espeak phonemes does not load without it. So build an image that adds the package. Put these lines in a file with the name `Dockerfile.espeak`:
+
+```dockerfile
+FROM ghcr.io/openvoiceos/ovos-tts-plugin-coqui:dev
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng
+USER 1000
+```
+
+Build that image, run it and send a request:
+
 ```bash
-docker run -p 9666:9666 -v coqui-cache:/home/ovos/.cache ghcr.io/openvoiceos/ovos-tts-plugin-coqui:dev
+docker build -f Dockerfile.espeak -t coqui-tts-espeak .
+docker run -p 9666:9666 -v coqui-cache:/home/ovos/.cache coqui-tts-espeak
 curl "http://localhost:9666/synthesize/hello%20world?voice=p232" --output hello.wav
 ```
 
@@ -26,8 +38,6 @@ The server loads the model when it starts, so the first start downloads it. The 
 - `torch` and `torchaudio` older than 2.9, from the CPU wheel index. Keep `gpu` off.
 - `ovos-tts-server`.
 
-The image does not install the `espeak-ng` system package. The Coqui phonemizer needs an espeak backend.
-
 The entry point starts the server with the `ovos-tts-plugin-coqui` engine, on port 9666, with the disk cache on.
 
 ## Set the language
@@ -39,6 +49,10 @@ docker build --build-arg COQUI_LANG=pt -t coqui-tts .
 ```
 
 As an alternative, mount your own `mycroft.conf` at `/home/ovos/.config/mycroft/mycroft.conf`.
+
+The `coqui-tts` image also does not hold `espeak-ng`. To add it, change the `FROM` line of `Dockerfile.espeak` to `coqui-tts`.
+
+For `ar`, `hi`, `ko` or `ru`, and for the XTTS engine, the model is XTTS-v2. Read its license, then add `-e COQUI_TOS_AGREED=1` to `docker run`. See [XTTS engine](configuration.md#xtts-engine).
 
 ## Serve a different engine
 

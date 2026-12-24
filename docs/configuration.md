@@ -70,7 +70,7 @@ The engine looks up the full language tag in its model table. Then it looks up t
 
 The process keeps one model for each language tag. The Coqui and XTTS engines share these models. The first model that loads for a tag serves all later requests for that tag.
 
-A model with more than one language receives the part of the tag before the first hyphen. The engine raises `ValueError` when the model does not list that code.
+A model with more than one language receives the part of the tag before the first hyphen. Synthesis raises `AttributeError` when the model does not list that code. XTTS-v2 names Chinese `zh-cn`, and the engine sends `zh`. So synthesis with XTTS-v2 fails for `zh`.
 
 ### Speaker selection
 
@@ -84,7 +84,7 @@ The English table model, `tts_models/en/vctk/vits`, has more than one speaker. `
 
 ### XTTS-v2 with the Coqui engine
 
-Name the XTTS-v2 model in the Coqui engine to use a GPU or to pass a reference voice:
+Name the XTTS-v2 model in the Coqui engine to use a GPU:
 
 ```json
 {
@@ -93,16 +93,19 @@ Name the XTTS-v2 model in the Coqui engine to use a GPU or to pass a reference v
     "ovos-tts-plugin-coqui": {
       "model": "tts_models/multilingual/multi-dataset/xtts_v2",
       "voice": "SPEAKER_NAME",
-      "reference_speaker": "/path/to/voice.wav",
       "gpu": true
     }
   }
 }
 ```
 
-Replace `SPEAKER_NAME` with a speaker of the model. This route accepts a language tag with a region. XTTS has the Coqui Public Model License, which does not permit commercial use.
+Replace `SPEAKER_NAME` with a speaker of the model. XTTS ignores `reference_speaker` when `voice` is a built-in speaker. The engine accepts only a speaker that the model lists. So this route does not clone a voice. To use a reference voice, use the [FreeVC engine](#freevc-engine).
+
+This route accepts a language tag with a region. XTTS has the Coqui Public Model License, which does not permit commercial use. Coqui asks you to accept it, as [XTTS engine](#xtts-engine) tells you.
 
 ## XTTS engine
+
+Before the first download of an XTTS model, Coqui asks on the terminal if you accept the license. This applies to this engine and to the Coqui engine. A service or a container has no terminal, so the model does not load. Read the license first: see [Model licenses](model-licenses.md). Then set the environment variable `COQUI_TOS_AGREED=1` for the process that loads the engine.
 
 ```json
 {
@@ -128,6 +131,7 @@ Limits:
 - The engine ignores `reference_speaker`, so it does not clone a voice.
 - The engine ignores `gpu`, so the model runs on the CPU.
 - A request in a language other than `lang` loads the [table model](models.md) for that language. That model is XTTS-v2 only for `ar`, `hi`, `ko`, `ru` and `zh`.
+- Synthesis fails for `zh`. XTTS-v2 names Chinese `zh-cn`, and the engine sends `zh`.
 
 The [XTTS languages](models.md#xtts-engine-languages) are on the Models page.
 
@@ -187,7 +191,7 @@ The model ID has the pattern `tts_models/<code>/fairseq/vits`. Set `lang` to the
 grep -n -A83 'SUPPORTED_LANGS = \[$' ovos_tts_plugin_coqui/__init__.py
 ```
 
-Read the license of an MMS model before you use it. [ovos-stt-plugin-mms](https://github.com/OpenVoiceOS/ovos-stt-plugin-mms) is the speech-to-text plugin for MMS models.
+The MMS models have the CC BY-NC 4.0 license, which does not permit commercial use. [ovos-stt-plugin-mms](https://github.com/OpenVoiceOS/ovos-stt-plugin-mms) is the speech-to-text plugin for MMS models.
 
 ---
 [Home](index.md) · [Next →](models.md)

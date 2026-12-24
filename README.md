@@ -27,6 +27,7 @@ uv pip install --prerelease=allow ovos-tts-plugin-coqui "torch<2.9" "torchaudio<
 Run the command in the environment that runs `ovos-audio`, then restart `ovos-audio`.
 
 - Keep `--prerelease=allow`. The stable release on PyPI does not match these pages.
+- The plugin needs an `ovos-plugin-manager` version below 3.0. The command replaces a later version in the environment.
 - Keep the two `torch` limits. With `torch` 2.9 or later, Coqui TTS also needs `torchcodec`, which the plugin does not install.
 - `torch` older than 2.9 has no wheel for Python 3.14.
 - As an alternative to the limits, install `torchcodec` and FFmpeg.
@@ -47,7 +48,7 @@ Add this to `mycroft.conf`:
 
 The engine selects a model from the language. It loads the model at startup. Coqui downloads a model that you do not have, and models are large.
 
-For an English language tag, also add `"voice": "p232"` to the `ovos-tts-plugin-coqui` section. The English model holds more than one speaker. Without `voice`, synthesis through OVOS raises `ValueError`.
+For an English language tag, also add `"voice": "p232"` to the `ovos-tts-plugin-coqui` section. The English model holds more than one speaker. Without `voice`, synthesis through OVOS raises `ValueError`. For Catalan and for the languages that use XTTS-v2, set `voice` too: see [Speaker selection](docs/configuration.md#speaker-selection).
 
 | Key | Default | Effect |
 | --- | --- | --- |
@@ -76,7 +77,7 @@ tts.get_tts("hello world", "hello.wav")
 | --- | --- |
 | [Configuration](docs/configuration.md) | The keys and the limits of the four engines. |
 | [Models](docs/models.md) | The model that each language tag selects. |
-| [Model licenses](docs/model-licenses.md) | The author and the license of each Coqui model. |
+| [Model licenses](docs/model-licenses.md) | The author and the license of Coqui models that the plugin can load. |
 | [Docker](docs/docker.md) | The plugin as an HTTP server in a container. |
 | [TTS plugins reference](https://openvoiceos.github.io/beta-technical-manual/tts-plugins-reference/) | The page of the OVOS technical manual for TTS plugins. |
 
