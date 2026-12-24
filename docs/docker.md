@@ -11,16 +11,19 @@ The container image runs the plugin in [ovos-tts-server](https://github.com/Open
 
 ## Run the image
 
-The image does not hold `espeak-ng`. A model that uses espeak phonemes does not load without it. So build an image that adds the package. Put these lines in a file with the name `Dockerfile.espeak`:
+The image does not hold `espeak-ng`. A model that uses espeak phonemes does not load without it. The image also has no `/home/ovos/.cache` folder. So Docker gives a named volume at that path to `root`, and the image user cannot write to it. So build an image that adds both. Put these lines in a file with the name `Dockerfile.espeak`:
 
 ```dockerfile
 FROM ghcr.io/openvoiceos/ovos-tts-plugin-coqui:dev
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng
+RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng \
+    && mkdir -p /home/ovos/.cache && chown 1000:1000 /home/ovos/.cache
 USER 1000
 ```
 
-Build that image, run it and send a request:
+If you ran the published image with a `coqui-cache` volume, remove the containers that use it. Then run `docker volume rm coqui-cache`.
+
+Build the image from `Dockerfile.espeak`, run it and send a request:
 
 ```bash
 docker build -f Dockerfile.espeak -t coqui-tts-espeak .
@@ -50,19 +53,21 @@ docker build --build-arg COQUI_LANG=pt -t coqui-tts .
 
 As an alternative, mount your own `mycroft.conf` at `/home/ovos/.config/mycroft/mycroft.conf`.
 
-The `coqui-tts` image also does not hold `espeak-ng`. To add it, change the `FROM` line of `Dockerfile.espeak` to `coqui-tts`.
+The `coqui-tts` image has the same two limits. To correct them, change the `FROM` line of `Dockerfile.espeak` to `coqui-tts`.
+
+The images on this page do not hold the Japanese packages that [Models](models.md#model-for-each-language) names. So `ja` does not work in them.
 
 For `ar`, `hi`, `ko` or `ru`, and for the XTTS engine, the model is XTTS-v2. Read its license, then add `-e COQUI_TOS_AGREED=1` to `docker run`. See [XTTS engine](configuration.md#xtts-engine).
 
 ## Serve a different engine
 
-The image holds all four engines. Replace the entry point arguments, and mount the configuration that the engine needs:
+The image holds all four engines. Use the `coqui-tts-espeak` image from [Run the image](#run-the-image). Replace the entry point arguments, and mount the configuration that the engine needs:
 
 ```bash
 docker run -p 9666:9666 -v coqui-cache:/home/ovos/.cache \
   -v "$PWD/mycroft.conf:/home/ovos/.config/mycroft/mycroft.conf:ro" \
   --entrypoint ovos-tts-server \
-  ghcr.io/openvoiceos/ovos-tts-plugin-coqui:dev \
+  coqui-tts-espeak \
   --engine ENGINE_NAME --host 0.0.0.0 --port 9666 --cache
 ```
 
@@ -70,7 +75,7 @@ Replace `ENGINE_NAME` with an entry point from [Configuration](configuration.md)
 
 ## Docker Compose
 
-`docker-compose.yml` names the `latest` tag. Change the tag to `dev`, then run `docker compose up -d`. To build from your checkout, enable the `build: .` line and run `docker compose up -d --build`.
+`docker-compose.yml` names the `latest` tag, which the registry does not hold. Build the `coqui-tts-espeak` image as [Run the image](#run-the-image) tells you. Then set `image: coqui-tts-espeak` in `docker-compose.yml` and run `docker compose up -d`.
 
 ---
 [← Prev](model-licenses.md) · [Home](index.md)

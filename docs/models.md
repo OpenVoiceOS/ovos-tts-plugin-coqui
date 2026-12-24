@@ -59,6 +59,8 @@ XTTS-v2 is the model for `ar`, `hi`, `ko`, `ru` and `zh`. Its license does not p
 
 The `en` model also has more than one speaker, so set `voice` for it. The Coqui model registry says that the data of the `ca` model has 257 speakers, so set `voice` for `ca` too.
 
+Japanese needs more packages, for the `ja` model and for XTTS-v2. Install them in the environment of the plugin with `uv pip install "coqui-tts[ja]"`.
+
 For `kab`, you can name the model `tts_models/kab/fairseq/vits`. Its license does not permit commercial use. See [FairSeq engine](configuration.md#fairseq-engine).
 
 ## Table keys that lang does not select
@@ -82,6 +84,8 @@ The `ovos-tts-plugin-coqui-xtts` engine accepts these tags: `pt`, `es`, `fr`, `i
 Synthesis fails for `zh`: XTTS-v2 names Chinese `zh-cn`, and the engine sends `zh`.
 
 It does not accept `da`, `kab`, `bn` or `mwr`. It does not accept a tag with a region.
+
+For `ja`, install `coqui-tts[ja]` as [Model for each language](#model-for-each-language) tells you.
 
 ---
 [← Prev](configuration.md) · [Home](index.md) · [Next →](model-licenses.md)

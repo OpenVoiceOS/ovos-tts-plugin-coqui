@@ -32,6 +32,7 @@ Run the command in the environment that runs `ovos-audio`, then restart `ovos-au
 - `torch` older than 2.9 has no wheel for Python 3.14.
 - As an alternative to the limits, install `torchcodec` and FFmpeg.
 - Install `espeak-ng` on the system. The Coqui phonemizer needs an espeak backend.
+- For Japanese, also run `uv pip install "coqui-tts[ja]"`. The plugin does not install the Japanese text packages.
 
 ## Configuration
 
