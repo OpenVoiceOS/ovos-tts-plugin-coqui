@@ -61,6 +61,8 @@ The `en` model also has more than one speaker, so set `voice` for it. The Coqui 
 
 Japanese needs more packages, for the `ja` model and for XTTS-v2. Install them in the environment of the plugin with `uv pip install "coqui-tts[ja]"`.
 
+The `de` model needs the `gruut` phonemizer, which the plugin does not install. Without it, the model raises `ImportError` when it loads. Install it in the environment of the plugin with `uv pip install "gruut[de]"`.
+
 For `kab`, you can name the model `tts_models/kab/fairseq/vits`. Its license does not permit commercial use. See [FairSeq engine](configuration.md#fairseq-engine).
 
 ## Table keys that lang does not select

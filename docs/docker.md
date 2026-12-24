@@ -60,7 +60,7 @@ As an alternative, mount your own `mycroft.conf` at `/home/ovos/.config/mycroft/
 
 The `coqui-tts` image has the same two limits. To correct them, change the `FROM` line of `Dockerfile.espeak` to `coqui-tts`.
 
-The images on this page do not hold the Japanese packages that [Models](models.md#model-for-each-language) names. So `ja` does not work in them.
+The images on this page do not hold the Japanese packages or the `gruut` phonemizer that [Models](models.md#model-for-each-language) names. So `ja` and the default `de` model do not work in them.
 
 For `ar`, `hi`, `ko` or `ru`, and for the XTTS engine, the model is XTTS-v2. Read its license, then add `-e COQUI_TOS_AGREED=1` to `docker run`. See [XTTS engine](configuration.md#xtts-engine).
 
