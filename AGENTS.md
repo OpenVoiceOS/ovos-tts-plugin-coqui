@@ -1,52 +1,49 @@
 # ovos-tts-plugin-coqui
 
-OVOS TTS plugin wrapping [Coqui TTS](https://coqui-tts.readthedocs.io). Ships four plugin entry points: a generic Coqui model loader, an XTTS-v2 multilingual/voice-cloning plugin, a FreeVC voice-conversion wrapper around any base OVOS TTS plugin, and a FairSeq/MMS plugin covering 1100+ languages.
+An OpenVoiceOS TTS plugin for [Coqui TTS](https://coqui-tts.readthedocs.io). One module registers four engines in the `opm.tts` entry point group.
+
+## Map
+
+| Path | Content |
+| --- | --- |
+| `ovos_tts_plugin_coqui/__init__.py` | `CoquiTTSPlugin`, `CoquiXTTSPlugin`, `CoquiFreeVCTTS`, `CoquiFairSeqTTSPlugin` |
+| `ovos_tts_plugin_coqui/version.py` | The version. The release workflows write it. |
+| `pyproject.toml` | Dependencies, entry points, the `test` extra |
+| `test/end2end/test_tts_intelligibility.py` | Synthesizes English phrases and scores them with a reference STT |
+| `Dockerfile`, `docker-compose.yml` | The `ovos-tts-server` image |
+| `docs/` | User documentation, with `check_examples.py` |
+| `.github/workflows/` | CI |
 
 ## Setup
 
+```bash
+uv venv -p 3.11
+uv pip install --python .venv/bin/python --prerelease=allow -e ".[test]" "torch<2.9" "torchaudio<2.9" pytest
 ```
-pip install .
-```
 
-Runtime deps: `coqui-tts`, `langcodes`, `ovos-plugin-manager>=2.1.0,<2.2.0`. Coqui pulls in heavy ML stack (torch). GPU is opt-in via the `"gpu": true` config flag (`tts.to("cuda")`).
+The CI test workflow installs `espeak-ng` and FFmpeg as system packages.
 
-## Test
+## Test and lint
 
-No test suite exists. There is no `tests/` directory and no test runner configured. The module `__main__` block is ad-hoc manual scripting (and contains hardcoded local paths), not a test harness.
+| Check | Command | Workflow |
+| --- | --- | --- |
+| Intelligibility | `TTS_MAX_WER=0.5 python -m pytest test/end2end/test_tts_intelligibility.py -v -s` | `tts-intelligibility.yml` |
+| Lint | `ruff check .` | `lint.yml` |
+| Docs tables | `python3 docs/check_examples.py` | none |
 
-## Lint/Typecheck
+`tts-intelligibility.yml` installs `ovoscope` from its `dev` branch and `torchcodec` with the current `torch`.
 
-None configured.
+The build, lint, license check, dependency audit, plugin check, repository health, release preview and publish workflows call shared workflows from `OpenVoiceOS/gh-automations`.
 
-## Layout
+## Rules that CI enforces
 
-- `ovos_tts_plugin_coqui/__init__.py` — all four plugin classes:
-  - `CoquiTTSPlugin` — loads arbitrary Coqui pretrained model IDs or local checkpoints; `LANG2MODEL` maps lang -> preferred model id; `_MODELS` is a class-level model cache; handles multi-speaker/multi-lingual model dispatch.
-  - `CoquiXTTSPlugin` — thin wrapper delegating to `CoquiTTSPlugin` pinned to `xtts_v2`; 17 supported langs.
-  - `CoquiFreeVCTTS` — loads a base OVOS TTS plugin via `load_tts_plugin`, synthesizes, then applies `freevc24` voice conversion to a `reference_speaker` wav.
-  - `CoquiFairSeqTTSPlugin` — per-language `tts_models/{alpha3}/fairseq/vits` MMS models; alpha3 derived via `langcodes.Language`.
-  - `standardize_lang_tag()` — langcodes-based tag normalization helper.
-- `setup.py` — packaging; entry points under group **`mycroft.plugin.tts`** (the OVOS/OPM TTS plugin group).
-- `requirements.txt`, `version.py`, `CHANGELOG.md`, `renovate.json`.
+- The mean word error rate of the intelligibility test must be 0.5 or less.
+- `license_check.yml` excludes `num2words` and `soxr` from the license check.
+- `docker.yml` builds the image for a pull request that changes `Dockerfile`, `.dockerignore`, `pyproject.toml` or the workflow.
+- `renovate.json` holds the `python` base image below 3.14, because `torch` below 2.9 has no wheel for it.
 
-Companion: STT side is `ovos-stt-plugin-mms` (same MMS models).
+## Rules for changes
 
-## Conventions (org hard rules)
-
-- Branches: work on `dev`, stable is `master`. NEVER use `main`.
-- Never edit `ovos_tts_plugin_coqui/version.py` — gh-automations bumps semver from conventional-commit prefixes (`feat:`/`fix:`/`feat!:`).
-- New repos private by default; do not make source public without asking.
-- Commit identity: JarbasAi <jarbasai@mailfence.com>.
-- Reference reusable workflows from gh-automations at `@dev`.
-- No Neon / `neon-*` references. (Note: `@NeonGeckoCom` strings in the README model table are upstream Coqui model-author attributions, not plugin dependencies.)
-- No meta-commentary in docs/commits/code (no history, no dates).
-- CI is provided by gh-automations reusable workflows.
-
-## Gotchas
-
-- Packaging uses `setup.py` (no `pyproject.toml`). Classifiers still list Python 2.x / 3.0-3.6 — stale.
-- Workflows reference `TigreGotico/gh-automations/...@master`, not `OpenVoiceOS/gh-automations@dev`.
-- `.github/workflows/build_tests.yml` is hand-rolled (not the standard gh-automations build-tests) and has a YAML indentation error in the "Build Source Packages" step plus an irrelevant core-install step — it does not actually exercise this plugin.
-- `CoquiTTSPlugin.get_tts` has a dead/broken `use_freeVC` branch: it calls `tts.tts_with_vc_to_file(pt, ...)` where `pt` is undefined and a hardcoded `/home/miro/...` speaker_wav path. Real voice conversion lives in `CoquiFreeVCTTS`.
-- `_MODELS` is a class attribute (shared across instances); model selection is keyed by lang, so two plugins for different model ids on the same lang can collide.
-- `ovos_tts_plugin_coqui.egg-info/` build artifact is committed.
+- Work from `dev`. `master` holds stable releases.
+- Do not edit `version.py` by hand.
+- When you change `LANG2MODEL`, a config key, an entry point or the `Dockerfile`, update `docs/`. Then run `python3 docs/check_examples.py`.
