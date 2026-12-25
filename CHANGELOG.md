@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2a11](https://github.com/OpenVoiceOS/ovos-tts-plugin-coqui/tree/0.2.2a11) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-coqui/compare/0.2.2a10...0.2.2a11)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#45](https://github.com/OpenVoiceOS/ovos-tts-plugin-coqui/pull/45) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.2a10](https://github.com/OpenVoiceOS/ovos-tts-plugin-coqui/tree/0.2.2a10) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-coqui/compare/0.2.2a9...0.2.2a10)
